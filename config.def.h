@@ -12,10 +12,10 @@ static const int monoclegaps               = 0;  /* 1 means outer gaps in monocl
 static const unsigned int borderpx         = 1;  /* border pixel of windows */
 static const unsigned int snap             = 32; /* snap pixel */
 static const int centeredmaster_always     = 0;  /* always center even if only 1 window */
-static const unsigned int gappih           = 10; /* horiz inner gap between windows */
-static const unsigned int gappiv           = 10; /* vert inner gap between windows */
-static const unsigned int gappoh           = 4; /* horiz outer gap between windows and screen edge */
-static const unsigned int gappov           = 4; /* vert outer gap between windows and screen edge */
+static const unsigned int gappih           = 5; /* horiz inner gap between windows */
+static const unsigned int gappiv           = 5; /* vert inner gap between windows */
+static const unsigned int gappoh           = 2; /* horiz outer gap between windows and screen edge */
+static const unsigned int gappov           = 2; /* vert outer gap between windows and screen edge */
 static const float rootcolor[]             = COLOR(0x222222ff);
 static const float bordercolor[]           = COLOR(0x444444ff);
 static const float focuscolor[]            = COLOR(0x005577ff);
@@ -127,12 +127,16 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 
 /* commands */
 static const char *termcmd[] = { "foot", NULL };
-static const char *menucmd[] = { "wmenu-run", NULL };
+static const char *menucmd[] = { "wmenu-run", "-f", "monospace 12", NULL };
+static const char *shotareacmd[] = { "/bin/sh", "-c", "grim -g \"$(slurp)\" - | wl-copy", NULL };
+static const char *shotfullcmd[] = { "/bin/sh", "-c", "grim - | wl-copy", NULL };
 
 static const Key keys[] = {
 	/* modifier                  key                  function          argument */
 	{ MODKEY,                    XKB_KEY_p,           spawn,            {.v = menucmd} },
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_Return,      spawn,            {.v = termcmd} },
+	{ WLR_MODIFIER_LOGO,         XKB_KEY_s,           spawn,            {.v = shotareacmd} },
+	{ WLR_MODIFIER_LOGO|WLR_MODIFIER_SHIFT, XKB_KEY_S, spawn,           {.v = shotfullcmd} },
 	{ MODKEY,                    XKB_KEY_j,           focusstack,       {.i = +1} },
 	{ MODKEY,                    XKB_KEY_k,           focusstack,       {.i = -1} },
 	{ MODKEY,                    XKB_KEY_i,           incnmaster,       {.i = +1} },
