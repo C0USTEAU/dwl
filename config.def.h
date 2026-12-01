@@ -128,6 +128,11 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 /* commands */
 static const char *termcmd[] = { "foot", NULL };
 static const char *menucmd[] = { "wmenu-run", "-f", "monospace 12", NULL };
+static const char *volupcmd[]   = { "wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+", NULL };
+static const char *voldowncmd[] = { "wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-", NULL };
+static const char *volmutecmd[] = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle", NULL };
+static const char *brupcmd[]    = { "brightnessctl", "set", "5%+", NULL };
+static const char *brdowncmd[]  = { "brightnessctl", "set", "5%-", NULL };
 static const char *shotareacmd[] = { "/bin/sh", "-c", "grim -g \"$(slurp)\" - | wl-copy", NULL };
 static const char *shotfullcmd[] = { "/bin/sh", "-c", "grim - | wl-copy", NULL };
 
@@ -184,6 +189,11 @@ static const Key keys[] = {
 	TAGKEYS(                     XKB_KEY_4,           3),
 	TAGKEYS(                     XKB_KEY_5,           4),
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_q,           quit,             {0} },
+	{ 0,                         XKB_KEY_XF86MonBrightnessDown, spawn, {.v = brdowncmd} },
+	{ 0,                         XKB_KEY_XF86MonBrightnessUp,   spawn, {.v = brupcmd} },
+	{ 0,                         XKB_KEY_XF86AudioMute,         spawn, {.v = volmutecmd} },
+	{ 0,                         XKB_KEY_XF86AudioLowerVolume,  spawn, {.v = voldowncmd} },
+	{ 0,                         XKB_KEY_XF86AudioRaiseVolume,  spawn, {.v = volupcmd} },
 
 	/* Ctrl-Alt-Backspace and Ctrl-Alt-Fx used to be handled by X server */
 	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_BackSpace, quit, {0} },
