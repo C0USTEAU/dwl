@@ -135,6 +135,7 @@ static const char *brupcmd[]    = { "brightnessctl", "set", "5%+", NULL };
 static const char *brdowncmd[]  = { "brightnessctl", "set", "5%-", NULL };
 static const char *shotareacmd[] = { "/bin/sh", "-c", "grim -g \"$(slurp)\" - | wl-copy", NULL };
 static const char *shotfullcmd[] = { "/bin/sh", "-c", "grim - | wl-copy", NULL };
+static const char *lockcmd[]    = { "swaylock", "-f", "-c", "181818", NULL };
 
 static const Key keys[] = {
 	/* modifier                  key                  function          argument */
@@ -142,6 +143,7 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_Return,      spawn,            {.v = termcmd} },
 	{ WLR_MODIFIER_LOGO,         XKB_KEY_s,           spawn,            {.v = shotareacmd} },
 	{ WLR_MODIFIER_LOGO|WLR_MODIFIER_SHIFT, XKB_KEY_S, spawn,           {.v = shotfullcmd} },
+ 	{ WLR_MODIFIER_LOGO,         XKB_KEY_l,                     spawn, {.v = lockcmd} },
 	{ MODKEY,                    XKB_KEY_j,           focusstack,       {.i = +1} },
 	{ MODKEY,                    XKB_KEY_k,           focusstack,       {.i = -1} },
 	{ MODKEY,                    XKB_KEY_i,           incnmaster,       {.i = +1} },
